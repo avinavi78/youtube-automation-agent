@@ -102,3 +102,7 @@ data/workspaces/
 
 # Claude worktrees
 .claude/worktrees/
+
+# Studio runtime data and generated film artifacts
+studio/data/
+studio/projects/

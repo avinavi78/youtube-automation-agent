@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Studio · YouTube Automation Agent</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="yt-glyph" aria-hidden="true">▶</span>
+      <div><strong>Studio</strong><small>Run your channel — no API key required</small></div>
+    </div>
+    <span id="status-pill" class="pill pill-muted">Loading…</span>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="connect">Connect</button>
+    <button class="tab" data-tab="create">Create</button>
+    <button class="tab" data-tab="skills">Skills</button>
+    <button class="tab" data-tab="agents">Agents</button>
+    <button class="tab" data-tab="automate">Automate</button>
+    <button class="tab" data-tab="inbox">Inbox</button>
+  </nav>
+
+  <main class="wrap">
+    <!-- CONNECT -->
+    <section class="view active" id="view-connect">
+      <div class="card">
+        <h2>Connect your YouTube account</h2>
+        <p class="sub">Direct OAuth login. Tokens are saved to <code>config/tokens.json</code> (git-ignored).</p>
+        <div id="connect-state" class="state-box"><span class="dot"></span><span id="connect-text">Not connected yet.</span></div>
+        <button id="connect-btn" class="btn btn-primary">Connect with YouTube</button>
+        <p class="hint" id="connect-hint"></p>
+      </div>
+      <div class="card">
+        <h2>YouTube API credentials</h2>
+        <p class="sub">From Google Cloud Console → APIs &amp; Services → Credentials → OAuth 2.0 Client ID (Web application).</p>
+        <label class="field"><span>Client ID</span><input id="client_id" type="text" placeholder="123.apps.googleusercontent.com" autocomplete="off"></label>
+        <label class="field"><span>Client secret</span><input id="client_secret" type="password" placeholder="••••••••" autocomplete="off"></label>
+        <label class="field"><span>Redirect URI (must match Google Cloud exactly)</span><input id="redirect_uri" type="text" placeholder="http://127.0.0.1:3458/oauth/callback" autocomplete="off"></label>
+        <p class="hint">After saving, register this exact URI as an authorized redirect in your Google Cloud OAuth client.</p>
+        <button class="btn" data-save>Save credentials</button>
+      </div>
+    </section>
+
+    <!-- CREATE -->
+    <section class="view" id="view-create">
+      <div class="card">
+        <h2>Create a film from a one-line idea</h2>
+        <p class="sub">Local planner + Sharp-rendered shot cards. No key, no ffmpeg needed for the preview.</p>
+        <label class="field"><span>Your idea</span><textarea id="idea" rows="3" placeholder="A tiny robot that fixes lonely streetlights"></textarea></label>
+        <button id="gen-btn" class="btn btn-primary">Generate storyboard</button>
+      </div>
+      <div id="projects"></div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="view" id="view-skills">
+      <div class="card"><h2>Every skill</h2><p class="sub">Local skills run right now. Keyed skills light up the moment you add a provider key.</p></div>
+      <div class="grid" id="skills-grid"></div>
+    </section>
+
+    <!-- AGENTS -->
+    <section class="view" id="view-agents">
+      <div class="card"><h2>Your agent team</h2><p class="sub">The seven roles that run your channel end to end.</p></div>
+      <div id="agents-list"></div>
+    </section>
+
+    <!-- AUTOMATE -->
+    <section class="view" id="view-automate">
+      <div class="card">
+        <h2>Schedule a post</h2>
+        <p class="sub">Two posts can never share the same hour.</p>
+        <div class="grid-3">
+          <label class="field"><span>Date</span><input id="post-date" type="date"></label>
+          <label class="field"><span>Hour (0–23)</span><input id="post-hour" type="number" min="0" max="23" value="14"></label>
+          <label class="field"><span>Platform</span><select id="post-platform"><option>YouTube</option><option>Instagram</option><option>Facebook</option><option>TikTok</option></select></label>
+        </div>
+        <label class="field"><span>File</span><input id="post-file" type="text" placeholder="storyboard.mp4"></label>
+        <label class="field"><span>Caption</span><textarea id="post-caption" rows="2" placeholder="Caption for the post"></textarea></label>
+        <button id="add-post" class="btn btn-primary">Add to calendar</button>
+      </div>
+      <div class="card">
+        <h2>Auto-pilot</h2>
+        <p class="sub">Toggle hands-off operation. The studio logs each automated step locally.</p>
+        <label class="field" style="display:flex;align-items:center;gap:10px"><input id="autopilot" type="checkbox" style="width:auto"> <span style="margin:0">Enable auto-pilot (schedule + publish using saved config)</span></label>
+        <button id="run-now" class="btn">Run one automated cycle now</button>
+      </div>
+      <div id="calendar"></div>
+    </section>
+
+    <!-- INBOX -->
+    <section class="view" id="view-inbox">
+      <div class="card">
+        <h2>DM / comment keyword replies</h2>
+        <p class="sub">One word always maps to one link + reply. The desk shows each new reply before sending.</p>
+        <div class="grid-3">
+          <label class="field"><span>Keyword</span><input id="kw-word" type="text" placeholder="pricing"></label>
+          <label class="field"><span>Link</span><input id="kw-link" type="text" placeholder="https://…"></label>
+          <label class="field"><span>Reply</span><input id="kw-reply" type="text" placeholder="Here you go:"></label>
+        </div>
+        <button id="add-kw" class="btn btn-primary">Add keyword</button>
+      </div>
+      <div id="keywords"></div>
+    </section>
+
+    <p class="footnote">Studio is dependency-free: no SQLite, no ffmpeg, no key needed for local features. It shares <code>config/credentials.json</code> with the rest of the project.</p>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
