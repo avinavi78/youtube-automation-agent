@@ -1,7 +1,7 @@
 'use strict';
 
 const $ = (id) => document.getElementById(id);
-const credFields = ['client_id', 'client_secret', 'redirect_uri'];
+const credFields = ['client_id', 'client_secret', 'redirect_uri', 'channelName', 'channelDescription', 'defaultCategory', 'defaultPrivacy', 'websiteUrl', 'businessEmail'];
 let toastTimer = null;
 function toast(msg, kind = '') {
   const el = $('toast'); el.textContent = msg; el.className = 'toast show ' + kind;
@@ -31,6 +31,10 @@ async function loadAccount() {
     text.textContent = 'Add your API credentials, then connect.';
   }
   if (data.redirectUri) $('redirect_uri').value = data.redirectUri;
+  const cp = data.channelProfile || {};
+  for (const f of ['channelName', 'channelDescription', 'defaultCategory', 'defaultPrivacy', 'websiteUrl', 'businessEmail']) {
+    if (cp[f] !== undefined && $(f)) $(f).value = cp[f];
+  }
 }
 async function saveCreds() {
   const payload = {};

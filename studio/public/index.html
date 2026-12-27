@@ -44,6 +44,33 @@
         <p class="hint">After saving, register this exact URI as an authorized redirect in your Google Cloud OAuth client.</p>
         <button class="btn" data-save>Save credentials</button>
       </div>
+      <div class="card">
+        <h2>Channel profile</h2>
+        <p class="sub">Default metadata used when the agent publishes videos on your behalf.</p>
+        <label class="field"><span>Channel name</span><input id="channelName" type="text" placeholder="My Channel"></label>
+        <label class="field"><span>Channel description</span><textarea id="channelDescription" rows="2" placeholder="What your channel is about"></textarea></label>
+        <div class="grid-2">
+          <label class="field"><span>Default category</span>
+            <select id="defaultCategory">
+              <option value="1">Film &amp; Animation</option><option value="2">Autos &amp; Vehicles</option>
+              <option value="10">Music</option><option value="15">Pets &amp; Animals</option>
+              <option value="17">Sports</option><option value="19">Travel &amp; Events</option>
+              <option value="20">Gaming</option><option value="22">People &amp; Blogs</option>
+              <option value="23">Comedy</option><option value="24">Entertainment</option>
+              <option value="25">News &amp; Politics</option><option value="26">Howto &amp; Style</option>
+              <option value="27">Education</option><option value="28">Science &amp; Technology</option>
+            </select>
+          </label>
+          <label class="field"><span>Default privacy</span>
+            <select id="defaultPrivacy"><option value="public">Public</option><option value="unlisted">Unlisted</option><option value="private">Private</option></select>
+          </label>
+        </div>
+        <div class="grid-2">
+          <label class="field"><span>Website URL</span><input id="websiteUrl" type="text" placeholder="https://example.com"></label>
+          <label class="field"><span>Business email</span><input id="businessEmail" type="text" placeholder="hello@example.com"></label>
+        </div>
+        <button class="btn" data-save>Save profile</button>
+      </div>
     </section>
 
     <!-- CREATE -->
