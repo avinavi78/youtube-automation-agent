@@ -1,5 +1,6 @@
 const { execFile } = require('child_process');
 const fs = require('fs');
+const path = require('path');
 const { promisify } = require('util');
 
 const execFileAsync = promisify(execFile);
@@ -27,6 +28,12 @@ function getFFmpegPath() {
     if (cachedPath && !fs.existsSync(cachedPath)) cachedPath = null;
   } catch (error) {
     cachedPath = null;
+  }
+
+  // Bundled FFmpeg from the installed stickman-video-director skill tooling
+  if (!cachedPath) {
+    const bundled = path.join(__dirname, '..', '.claude', 'tools', 'bin', 'ffmpeg');
+    if (fs.existsSync(bundled)) cachedPath = bundled;
   }
 
   cachedPath = cachedPath || 'ffmpeg';

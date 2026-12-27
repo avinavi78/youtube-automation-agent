@@ -3243,7 +3243,7 @@ class Database {
       this.getRow('SELECT COUNT(*) as count FROM content_strategies'),
       this.getRow('SELECT COUNT(*) as count FROM scripts'),
       this.getRow('SELECT COUNT(*) as count FROM productions'),
-      this.getRow('SELECT COUNT(*) as count FROM publish_schedule WHERE status = "published"'),
+      this.getRow("SELECT COUNT(*) as count FROM publish_schedule WHERE status = 'published'"),
       this.getRow('SELECT COUNT(*) as count FROM analytics_reports')
     ]);
 
