@@ -102,3 +102,7 @@ data/workspaces/
 
 # Claude worktrees
 .claude/worktrees/
+data/skill-projects
+.claude/public-apis
+data/skill-projects/
+projects/beggar-king/
